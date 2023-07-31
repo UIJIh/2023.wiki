@@ -23,6 +23,7 @@
 - [Diffusion Models Beat GANs on Image Synthesis](https://arxiv.org/pdf/2105.05233.pdf)<br>
 - [Structured Denoising Diffusion Models in Discrete State-Spaces](https://arxiv.org/pdf/2107.03006.pdf)
 ➡️ [review](https://kimjy99.github.io/%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/d3pm/)<br>
+- [Diffusion Models in NLP: A Survey](https://arxiv.org/pdf/2303.07576.pdf)
 - [Difformer: Empowering Diffusion Models on the Embedding Space for Text Generation](https://arxiv.org/pdf/2212.09412.pdf)<br>
 - [SeqDiffuSeq: Text Diffusion with Encoder-Decoder Transformers](https://arxiv.org/pdf/2212.10325.pdf)
 ➡️ [review](https://kimjy99.github.io/%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0/seqdiffuseq/)
