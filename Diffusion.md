@@ -1,4 +1,4 @@
-# Tutorial
+# Denosing Diffusion Probabilistic Models (DDPM)
 
 1. text to image
 2. variation of image
@@ -30,7 +30,15 @@
 
 <p align="center">
 <img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/e6b76dde-42cc-40d9-aae0-47c51d62599f"><br>
-<img width="854" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d6dd1f0e-4b17-402a-bdd2-9d534317acc0">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d6dd1f0e-4b17-402a-bdd2-9d534317acc0"><br>
+
+### Summary
+1. Network architectures
+2. Objective weighting(1 fixed)
+3. Diffusion parameters(i.e., noise schedule =sequence of Betas)<br>
+<p align="center">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/24e9c9a1-fe8f-4f6a-9696-edaa0acccde2">
+
 
 
 
