@@ -10,10 +10,33 @@
 - diffused -> uniform -> original => following Gaussian-Distirubution
 <p align="center">
 <img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/dc091e39-6442-4d34-8840-63c031659e02"><br>
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/906992ae-3153-4694-b4a7-3d8b58485f14"><br>
+
+- β_t(normally 0~1), (σ_t)^2(normally β_t)
 <p align="center">
-<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/906992ae-3153-4694-b4a7-3d8b58485f14">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03c904c1-a61a-461a-bc74-92f8a6ac2d14">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/5eeeb6e7-ac56-483a-9df6-a99940b6a837">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/37235622-fef4-4efb-99ad-e018d65a190a">
+
+<p align="center">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/dcb2935b-ab75-4b58-a245-9f34b7bcf6c7"><br>
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/40ae12f0-6548-4e32-9056-1fe3ad5b99a8">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/5dd22b30-dff4-41a1-b558-cc0d22c0180d">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/317ba3f5-0668-40a7-8c94-a297a9178e58">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/68724443-661a-4915-ac4c-b80d4584fae0">
+
+- For training, Variational Upper Bound<br> -> xT(gaussian), t(timestep -> 얼만큼의 노이즈가 exists를 알려주는 요소)
 
 
+<p align="center">
+<img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/e6b76dde-42cc-40d9-aae0-47c51d62599f"><br>
+<img width="854" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d6dd1f0e-4b17-402a-bdd2-9d534317acc0">
+
+
+
+
+
+ 
 
 
 # Papers
