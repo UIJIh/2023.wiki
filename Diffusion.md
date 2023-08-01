@@ -12,6 +12,7 @@
 <img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/dc091e39-6442-4d34-8840-63c031659e02"><br>
 <img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/906992ae-3153-4694-b4a7-3d8b58485f14"><br>
 
+### Process&Mathematics
 - β_t(normally 0~1), (σ_t)^2(normally β_t)
 <p align="center">
 <img width="800" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03c904c1-a61a-461a-bc74-92f8a6ac2d14">
