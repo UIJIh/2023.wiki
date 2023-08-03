@@ -3,7 +3,7 @@
 # Part 3. Convolutional Neural Networksand Image Classification
 # Part 4. Seq2Seq with Attention for Natural Language Understanding and Generation
 
-### Seq2Seq
+#### Seq2Seq
 one to one : Vanilla Neural Networks (data item을 독립적으로 그때그때 받아서 해당 예측 결과 알려줌)
 one to many : Image Captioning (image -> sequence of words)
 many to one : Sentiment Classfication (sequence of words -> sentiment)
