@@ -1,5 +1,5 @@
-✏️인프런 홍정모의 따라하며 배우는 C++
-
+# ✏️인프런 홍정모의 따라하며 배우는 C++
+## Orientation
 ### prgramming language
 1. 기계어 언어
 2. 어셈블리 언어 : 저수준    -> 하드웨어 제어에 유리
@@ -22,3 +22,22 @@
 
 이렇게 CPU가 이해할 수 있는 언어로 번역된 파일을 보통 Object File 이라고도 하는데, 직역하면 '객체 파일'이라고 하지만, 대부분은 객체라 하지 않고 '목적 파일'이라고 합니다.<br>
 (reference : https://st-lab.tistory.com/176)
+
+## Hello World!
+```c++
+#include <iostream>  // 화면 출력
+
+int main()
+{
+	std::cout << "Hello, World!" << std::endl;
+	
+
+	return 0;
+}
+
+// 결과창 ~.exe 실행되었다는 뜻
+// 비쥬얼스튜디오 프로그램 열지 않고 콘솔로 실행 가능(exe파일 불러오기)
+// build에서 결과 지우면 debug 폴더 비워짐
+// debug 모드 느림!!!! release 모델로 제출
+// 보통 x64 사용
+```
