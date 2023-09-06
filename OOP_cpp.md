@@ -1,3 +1,20 @@
+✏️인프런 홍정모의 따라하며 배우는 C++
+
+### prgramming language
+1. 기계어 언어
+2. 어셈블리 언어 : 저수준    -> 하드웨어 제어에 유리
+3. 고수준 언어 : C, C++ etc  ->  사람에게 가까움
+<br>
+<br>
+<img width="446" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc98d391-61f4-4e17-bdcc-1562dc57823b">
+<br>
+<br>
+<img width="456" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/9334fae9-4f53-4b26-867d-f5655ff4f36b">
+<br>
+<br>
+<img width="446" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/3f5c36cd-a295-411e-bd45-a270aea3d7f0">
+<br>
+<br>
 <img width="537" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c64c5c70-ad8a-4eeb-9da8-5d95e9d96e91">
  
 ### object file
