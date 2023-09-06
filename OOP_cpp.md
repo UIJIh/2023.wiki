@@ -6,16 +6,16 @@
 3. 고수준 언어 : C, C++ etc  ->  사람에게 가까움
 <br>
 <br>
-<img width="446" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc98d391-61f4-4e17-bdcc-1562dc57823b">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc98d391-61f4-4e17-bdcc-1562dc57823b">
 <br>
 <br>
-<img width="456" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/9334fae9-4f53-4b26-867d-f5655ff4f36b">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/9334fae9-4f53-4b26-867d-f5655ff4f36b">
 <br>
 <br>
-<img width="446" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/3f5c36cd-a295-411e-bd45-a270aea3d7f0">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/3f5c36cd-a295-411e-bd45-a270aea3d7f0">
 <br>
 <br>
-<img width="537" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c64c5c70-ad8a-4eeb-9da8-5d95e9d96e91">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c64c5c70-ad8a-4eeb-9da8-5d95e9d96e91">
  
 ### object file
 앞서 컴파일 단계에서 컴파일러가 고급언어를 저수준 언어로 번역을 해줬습니다. 그러면 이 저수준 언어(어셈블리어)를 최종적으로 기계어로 번역을 해주어야겠죠? 이 어셈블리어를 기계어로 번역해주는 프로그램을 어셈블러(Assembler)라고 합니다.
@@ -41,3 +41,7 @@ int main()
 // debug 모드 느림!!!! release 모델로 제출
 // 보통 x64 사용
 ```
+
+### 솔루션(sln) & 프로젝트(언어통일x)
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8f188779-0546-4db5-9d9e-a66990fd90f7">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/78f835b2-62c7-4da8-8183-449ddc6b2264">
