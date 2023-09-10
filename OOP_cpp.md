@@ -49,7 +49,7 @@ int main()
 
 ### 객체 objecht : 메모리에 저장된 의미있는 정보들<br>
 ### 변수 variable : 사람이 인식할 수 있는 이름(주소의 다른 이름)
-<br>
+
 ```c++
 #include <iostream> /*
 input output stream 출력 가능케 함 (standard library에 포함)
