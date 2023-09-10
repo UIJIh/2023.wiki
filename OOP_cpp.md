@@ -49,5 +49,30 @@ int main()
 
 ### 객체 objecht : 메모리에 저장된 의미있는 정보들<br>
 ### 변수 variable : 사람이 인식할 수 있는 이름(주소의 다른 이름)
+<br>
+```c++
+#include <iostream> /*
+input output stream 출력 가능케 함 (standard library에 포함)
+include 전처리기 " preprocessor directive " */
 
+int main(void)
+{
+	int x = 2;  // initialization 변수 선언 (메모리 할당->객체임!)  " literal "
+				// garbage 값 생기지 않도록 변수 초기화 미리하기
+//==int x(5);
 
+	x = 5; // assingment
+
+	int y = x + 3;
+	// l-value : memory 주소 가지고 있음
+	      // x는 값 (r-value)
+	std::cout << y << std::endl;
+	// cout 함수 정의       endline
+	// std(mainspace/standard library) 안에:: cout
+
+	std::cout << &y << std::endl;  // 주소 ampersand
+
+	return 0;
+}
+```
+<br>
