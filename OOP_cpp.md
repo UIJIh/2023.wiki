@@ -68,11 +68,31 @@ int main(void)
 	      // x는 값 (r-value)
 	std::cout << y << std::endl;
 	// cout 함수 정의       endline
-	// std(mainspace/standard library) 안에:: cout
+	// std(namespace/standard library) 안에:: cout
 
 	std::cout << &y << std::endl;  // 주소 ampersand
 
 	return 0;
 }
 ```
+## cin, cout, \t, \a, \n
 
+```c++
+#include <iostream>  // cout, cin, endl, ...
+#include <cstdio>	// printf
+
+int main()
+{
+	std::cout << "Hello\n"; // << std::endl;  
+                               // 같진 않음
+	std::cout << "abc" << "\t" << "hi" << "        " << "응";   // 직접 빈공간 출력해도 됨
+	
+	using namespace std;
+	cout << "\a\n"; // audio 출력
+
+	int x;
+	cin >> x;
+	cout << "Your input is " << x << endl;
+	return 0;
+}
+```
