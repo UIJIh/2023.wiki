@@ -96,3 +96,45 @@ int main()
 	return 0;
 }
 ```
+## function_tutorial<br>
+```c++
+#include <iostream>
+
+using namespace std;
+
+// 다른 함수 내에서 함수 호출가능
+// 그러나 함수 내에서 새로운 함수 선언은 x (class 내 class는 가능)
+
+int addTwoNumbers(int num_a, int num_b) // 함수 이름 짓기, 가급적 구체적
+{
+	int sum = num_a + num_b; // 함수 자료형 맞춰주기
+	// 초기화 안해서 우선 쓰레기값
+	return sum;
+}
+
+int newadd(int new_a, int new_b)
+{
+	return new_a + new_b;
+}
+
+
+// 리턴할게 없으면 함수 앞에 void
+void printThree(void) // 빈괄호도 가능
+{
+	cout << "3" << endl;
+
+	return; // 선택사항 (리턴값 없을시)
+
+	cout << "3!!" << endl; // return 만나면 끝나서 출력x 
+}
+
+int main()
+{
+	cout << addTwoNumbers(1, 2) << endl;
+		  // initialization
+	int sum = newadd(1, 2);
+	printThree();
+
+	return 0;
+}
+```
