@@ -76,7 +76,7 @@ int main(void)
 }
 ```
 
-## tutorial
+## Tutorial
 ### cin, cout, \t, \a, \n
 
 ```c++
@@ -98,7 +98,7 @@ int main()
 	return 0;
 }
 ```
-### function<br>
+### Function<br>
 ```c++
 #include <iostream>
 
