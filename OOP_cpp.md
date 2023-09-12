@@ -75,7 +75,9 @@ int main(void)
 	return 0;
 }
 ```
-## cin, cout, \t, \a, \n
+
+## tutorial
+### cin, cout, \t, \a, \n
 
 ```c++
 #include <iostream>  // cout, cin, endl, ...
@@ -96,7 +98,7 @@ int main()
 	return 0;
 }
 ```
-## function_tutorial<br>
+### function<br>
 ```c++
 #include <iostream>
 
@@ -138,7 +140,7 @@ int main()
 	return 0;
 }
 ```
-## 지역 범위<br>
+### 지역 범위<br>
 ```c++
 #include <iostream>
 
@@ -169,4 +171,6 @@ int main()
 	return 0;
 }
 ```
- 
+
+### operator
+: literal, operand, unary, binary, ternary
