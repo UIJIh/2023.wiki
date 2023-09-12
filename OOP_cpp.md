@@ -1,6 +1,6 @@
 # ✏️인프런 홍정모의 따라하며 배우는 C++
 ## Orientation
-### prgramming language
+### Programming Language
 1. 기계어 언어
 2. 어셈블리 언어 : 저수준    -> 하드웨어 제어에 유리
 3. 고수준 언어 : C, C++ etc  ->  사람에게 가까움
@@ -17,7 +17,7 @@
 <br>
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c64c5c70-ad8a-4eeb-9da8-5d95e9d96e91">
  
-### object file
+### Object File
 앞서 컴파일 단계에서 컴파일러가 고급언어를 저수준 언어로 번역을 해줬습니다. 그러면 이 저수준 언어(어셈블리어)를 최종적으로 기계어로 번역을 해주어야겠죠? 이 어셈블리어를 기계어로 번역해주는 프로그램을 어셈블러(Assembler)라고 합니다.
 
 이렇게 CPU가 이해할 수 있는 언어로 번역된 파일을 보통 Object File 이라고도 하는데, 직역하면 '객체 파일'이라고 하지만, 대부분은 객체라 하지 않고 '목적 파일'이라고 합니다.<br>
@@ -47,8 +47,8 @@ int main()
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/78f835b2-62c7-4da8-8183-449ddc6b2264">
 <br>
 
-### 객체 objecht : 메모리에 저장된 의미있는 정보들<br>
-### 변수 variable : 사람이 인식할 수 있는 이름(주소의 다른 이름)
+### object 객체 : 메모리에 저장된 의미있는 정보들<br>
+### variable 변수 : 사람이 인식할 수 있는 이름(주소의 다른 이름)
 
 ```c++
 #include <iostream> /*
@@ -172,5 +172,92 @@ int main()
 }
 ```
 
-### operator
+### Operator 연산
 : literal, operand, unary, binary, ternary
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	int x = 2; // x - variable, 2 - literal
+	// 대입연산자 assingment operator
+
+	cout << x + 2 << endl;
+	// operand 피연산자 + - * / : unary, binary, ternary
+
+	// Conditional Operator 은 cpp 언어의 유일한 삼항 연산자!(ternary)
+	int y = (x > 0) ? 1 : 2;
+	// ( ) 조건이 참이면 왼쪽 실행, 거짓이면 오른쪽 실행
+
+	cout << y << endl;
+
+	return 0;
+}
+```
+### Indenting 빈칸
+  * Space 4 혹은 Tab 통일 
+  * 줄바꿈 할 때 operator 끝에 남겨놓기
+  * 변수 선언 시, = 기준으로 맞추기 (ex. int my_v      = 4;)
+
+### Declaration and Definition 선언과 정의의 분리
+```c++
+#include <iostream>
+
+using namespace std;
+
+int add(int a, int b); // forward declaration(go to declaration / quick definition 등 기능 사용 가능)(프로토타입)
+int multiply(int a, int b);
+int subtract(int a, int b);
+
+
+int main()
+{
+	cout << add(2, 3) << endl;
+	return 0;
+}
+
+// forward declaration 없다면, 순서대로 읽으니까 함수 먼저 선언한 후(definition)에 main 함수
+// definition
+
+int add(int a, int b) 
+{
+	return a + b;
+}
+
+int multiply(int a, int b)
+{
+	return a * b;
+}
+
+int subtract(int a, int b)
+{
+	return a - b;
+}
+```
+
+### Header File 만들기; 코드 쪼개기
+
+#### 첫번째 : adding header file(declaration)
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/aa7d8b03-b05c-4607-8ddb-b5b116f3bbfd">
+
+#### 두번째 : adding cpp file(definition)
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/80efc152-20c2-4d62-8d20-fc832e2f133c">
+
+#### 세번째 : start!(include) 
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/49e2aa58-ecf3-4e3a-a5ea-85de44779802">
+
+```c++
+
+```
+```c++
+
+```
+```c++
+
+```
+```c++
+
+```
