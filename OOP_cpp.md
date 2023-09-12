@@ -240,7 +240,10 @@ int subtract(int a, int b)
 
 ### Header File 만들기; 코드 쪼개기
 
-#### 첫번째 : adding header file(declaration)
+#### 첫번째 : adding header file(declaration) 
+-> _header file에서 다른 header file 불러올 수 있지만 main 코드에서 중복되지 않게 조심!_<br>
+-> _이 때 헤더파일에서 헤더가드 사용_ : #ifndef MY_ADD & #define MY_ADD 혹은 #pragma once<br>
+
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/aa7d8b03-b05c-4607-8ddb-b5b116f3bbfd">
 
 #### 두번째 : adding cpp file(definition)
@@ -248,6 +251,12 @@ int subtract(int a, int b)
 
 #### 세번째 : start!(include) 
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/49e2aa58-ecf3-4e3a-a5ea-85de44779802">
+
+#### * [Linking Error?](https://oojjrs.tistory.com/14)
+: 쉽게 말해 cpp 파일이 sources files 에 없을 때 (header/cpp/main을 다 나눠놓으니까)
+
+
+
 
 ```c++
 
