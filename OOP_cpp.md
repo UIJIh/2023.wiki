@@ -249,20 +249,126 @@ int subtract(int a, int b)
 #### 두번째 : adding cpp file(definition)
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/80efc152-20c2-4d62-8d20-fc832e2f133c">
 
-#### 세번째 : start!(include) 
+#### 세번째 : start!(include)
+-> using namespace std; 와 같은건 중괄호 안에 넣는 것 추천(헤더파일x)<br>
+
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/49e2aa58-ecf3-4e3a-a5ea-85de44779802">
 
 #### * [Linking Error?](https://oojjrs.tistory.com/14)
 : 쉽게 말해 cpp 파일이 sources files 에 없을 때 (header/cpp/main을 다 나눠놓으니까)
 
-
-
-
+### Name Space
+: class 사용법 동일, 생각보다 많이 쓰
 ```c++
+#include <iostream>
 
+// 같은 함수명을 쓰고 싶은 경우
+
+namespace MySpace1
+{
+	int doSomething(int a, int b)
+	{
+		return a + b;
+	}
+}
+
+namespace MySpace2
+{
+	int doSomething(int a, int b)
+	{
+		return a * b;
+	}
+}
+//3. namespace 안에 + 또 다른 네임스페이스 + 그안에 함수
+namespace MySpace3
+{
+	namespace InnerSpace
+	{
+		int my_function()
+		{
+			return 0;
+		}
+	}
+}
+
+using namespace std;
+
+//1. 
+int main()
+{
+	cout << MySpace1::doSomething(3, 4) << endl;
+	cout << MySpace2::doSomething(3, 5) << endl;
+
+	return 0; // 'main'은 return 값 auf jeden Fall 존재해야
+}
+
+// c# 은 하나의 main 함수만 가질 수 있음 : Error	C2084	function 'int main(void)' already has a body (밑에 코드 주석처리해야함)
+
+//2.
+int main()
+{
+	using namespace MySpace1;
+
+	doSomething(3, 4);
+
+	return 0;
+}
+
+//3-1. 
+
+int main()
+{
+	using namespace MySpace3::InnerSpace;
+	
+	my_function();
+
+	return 0; 
+}
+
+//3-2.
+int main()
+{
+	using namespace MySpace3;
+
+	InnerSpace::my_function();
+	MySpace3::InnerSpace::my_function();
+
+	return 0;
+}
 ```
-```c++
 
+```c++
+#include <iostream>;
+using namespace std;
+
+#define MY_NUMBER 333
+// '매크로' : 거의 대문자로 씀!! 
+// 코드에서 이것을 만나면 바꿔버리는 것
+
+#define MAX(a,b) (((a)>(b)) ? (a):(b)) // 많이 안씀 (속도)
+
+#include <algorithm>  // max
+
+#define LIKE_APPLE hi
+// 이 cpp 파일에서만 영향 미침 (헤더파일, cpp파일 나눠서 쓸 때 주의)
+
+int main()
+{
+	cout << MY_NUMBER << endl;
+	cout << MAX(1 + 3, 2) << endl;
+	cout << std::max(1 + 9, 2 + 3) << endl;
+
+// '전처리기' : 전처리기 안에서는 '대체(hi)'를 안함 (매크로 형식 참고)
+#ifdef LIKE_APPLE  // if it is defined,(선언)
+	cout << "apple" << endl;
+#endif
+
+#ifndef LIKE_APPLE // not
+	cout << "NOT AN apple" << endl;
+#endif 
+// endif & ifndef = #else
+	return 0;
+}
 ```
 ```c++
 
