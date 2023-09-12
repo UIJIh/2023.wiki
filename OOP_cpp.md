@@ -72,13 +72,6 @@ int main(void)
 
 	std::cout << &y << std::endl;  // 주소 ampersand
 
-
-        {
-        	int x = 5;  // 괄호 안에 또다른 괄호에서 선언된 변수는 별개의 메모리!!
-			    // 지역변수는 영역을 벗어나면 사용할 수 없음. 지역변수가 차지하고 있던 메모리는 그 지역변수가 영역을 벗어날때 '스택' 메모리로 반납!!
-
-	}        
-
 	return 0;
 }
 ```
@@ -145,5 +138,35 @@ int main()
 	return 0;
 }
 ```
+## 지역 범위<br>
+```c++
+#include <iostream>
 
+using namespace std;
+
+void doSomething(int x)
+{
+	x = 123;
+	cout << x << endl; 
+
+}
+
+int main()
+{
+	int x = 0;
+	cout << x << endl;
+	doSomething(x);
+	cout << x << endl;
+	{
+		int x = 1;// 괄호 안에 또다른 괄호에서 선언된 변수는 별개의 메모리!!
+			  // 지역변수는 영역을 벗어나면 사용할 수 없음. 지역변수가 차지하고 있던 메모리는 그 지역변수가 영역을 벗어날때 '스택' 메모리로 반납!!
+	    //  x =1; 은 변수선언이 아니어서 메모리 동일!!
+
+	        cout << x << endl;
+
+	}
+
+	return 0;
+}
+```
  
