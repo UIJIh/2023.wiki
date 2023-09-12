@@ -72,6 +72,13 @@ int main(void)
 
 	std::cout << &y << std::endl;  // 주소 ampersand
 
+
+        {
+        	int x = 5;  // 괄호 안에 또다른 괄호에서 선언된 변수는 별개의 메모리!!
+			    // 지역변수는 영역을 벗어나면 사용할 수 없음. 지역변수가 차지하고 있던 메모리는 그 지역변수가 영역을 벗어날때 '스택' 메모리로 반납!!
+
+	}        
+
 	return 0;
 }
 ```
@@ -105,7 +112,7 @@ using namespace std;
 // 다른 함수 내에서 함수 호출가능
 // 그러나 함수 내에서 새로운 함수 선언은 x (class 내 class는 가능)
 
-int addTwoNumbers(int num_a, int num_b) // 함수 이름 짓기, 가급적 구체적
+int addTwoNumbers(int num_a, int num_b) // 함수 이름 짓기, 가급적 구체적(동사+ start with kapital_명사 등)
 {
 	int sum = num_a + num_b; // 함수 자료형 맞춰주기
 	// 초기화 안해서 우선 쓰레기값
@@ -138,3 +145,5 @@ int main()
 	return 0;
 }
 ```
+
+ 
