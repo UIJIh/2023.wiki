@@ -410,10 +410,10 @@ int main()
 				// 근데 signed 면 앞에 한 bit는 "부호표현"에 쓰임!!!!
 			 
 	cout << "signed_short size : " << std::pow(2, sizeof(short) * 8 - 1) - 1 << endl;
-								           // 0 제외
+							 // 0 제외
 
 	cout << "unsigned_short size: " << std::pow(2, sizeof(unsigned short) * 8) -1 << endl; // sizeof() == 2 byte => 2 byte * 8  = 16 bits
-											      // 0~ 2^16 -1 까지의 값 가능 
+			      // 0~ 2^16 -1 까지의 값 가능 
 
 	cout << "unsigned short : " << std::numeric_limits<unsigned short>::max() << endl; // 음수를 표현 못하는 대신 signed가 표현할 수 있는 개수의 2배까지 나타냄
 	cout << "signed short : " << std::numeric_limits<short>::max() << endl;
