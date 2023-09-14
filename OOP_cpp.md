@@ -370,9 +370,31 @@ int main()
 	return 0;
 }
 ```
+
+## Fundamental Data Type 기본 자료형
+- int 4 bite, char 1 bite
+- 요즘 string 많이 씀. 기본 자료형 아니고 standard library
+- signed : negative + postive + 0 
+- signed & int 생략 가능
+- 실수 표현의 '정밀도' 측면에서 float를 single-precision, double을 double precision이라고도 
+- 원래는 함수를 먼저 앞에서 선 했는데, 이제는 실행 전에 선언하는 트렌드로 가고 있음
+**- deep learning(python) -> double**
+**- sizeof(name) : 메모리 공간 차지 알려줌**
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03bf38ff-b5cf-4a09-8973-3234a5a84102">
+<br>
+<br>
 ```c++
 
+int a(123);   // direct initialization
+int b{ 123 }; // uniform initialization (oop에서 item 직접 만들어 사용할 때)
+int h = 0, l(456), d{ 123 };
+
+// casting
+int i = int(3.1415); // 인위적 혹은 자동으로 int로 바꿈
+int i((int)3.14);    // 즉, 형 변화!!
 ```
+
+
 ```c++
 
 ```
