@@ -383,8 +383,8 @@ int main()
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03bf38ff-b5cf-4a09-8973-3234a5a84102">
 <br>
 <br>
-```c++
 
+```c++
 int a(123);   // direct initialization
 int b{ 123 }; // uniform initialization (oop에서 item 직접 만들어 사용할 때)
 int h = 0, l(456), d{ 123 };
@@ -392,7 +392,7 @@ int h = 0, l(456), d{ 123 };
 // casting
 int i = int(3.1415); // 인위적 혹은 자동으로 int로 바꿈
 int i((int)3.14);    // 즉, 형 변화!!
-```
+``` 
 
 
 ```c++
