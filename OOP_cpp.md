@@ -394,6 +394,7 @@ int i = int(3.1415); // 인위적 혹은 자동으로 int로 바꿈
 int i((int)3.14);    // 즉, 형 변화!!
 ``` 
 ## Integer
+- 나누기 할 때, **float(22) / 4 = 5.5** 처럼 둘 중 하나가 float이면 float임
 
 ```c++
 #include <iostream>
@@ -404,14 +405,18 @@ int main()
 {
 	using namespace std;
 
-	short s = 1; // 2 bytes = 2 * 8 bits = 16 bites
+	short s = 1; // 2 bytes = 2 * 8 bits = 16 bytes
 				 // 즉, 2^16 까지 표현 가능
 				// 근데 signed 면 앞에 한 bit는 "부호표현"에 쓰임!!!!
-				//  
-	cout << std::pow(2, sizeof(short) * 8 - 1) - 1 << endl;
+			 
+	cout << "signed_short size : " << std::pow(2, sizeof(short) * 8 - 1) - 1 << endl;
 											  // 0 제외
 
-	cout << std::numeric_limits<short>::max() << endl;
+	cout << "unsigned_short size: " << std::pow(2, sizeof(unsigned short) * 8) -1 << endl; // sizeof() == 2 byte => 2 byte * 8  = 16 bits
+																						  // 0~ 2^16 -1 까지의 값 가능 
+
+	cout << "unsigned short : " << std::numeric_limits<unsigned short>::max() << endl; // 음수를 표현 못하는 대신 signed가 표현할 수 있는 개수의 2배까지 나타냄
+	cout << "signed short : " << std::numeric_limits<short>::max() << endl;
 	cout << std::numeric_limits<short>::min() << endl;
 	cout << std::numeric_limits<short>::lowest() << endl;  // 부동소수점에서 min과 다름
 
@@ -419,7 +424,7 @@ int main()
 	s = s + 1; // 32768 을 기대
 //  s += 1, ++s, s++
 
-	cout << "32768? " << s << endl; // overflow
+	cout << "32768? " << s << endl; // overflow (unsigned에 -1 초기화해도)
 
 	return 0;
 }
