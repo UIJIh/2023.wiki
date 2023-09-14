@@ -393,8 +393,40 @@ int h = 0, l(456), d{ 123 };
 int i = int(3.1415); // 인위적 혹은 자동으로 int로 바꿈
 int i((int)3.14);    // 즉, 형 변화!!
 ``` 
-
+## Integer
 
 ```c++
+#include <iostream>
+#include <cmath>
+#include <limits>  
 
+int main()
+{
+	using namespace std;
+
+	short s = 1; // 2 bytes = 2 * 8 bits = 16 bites
+				 // 즉, 2^16 까지 표현 가능
+				// 근데 signed 면 앞에 한 bit는 "부호표현"에 쓰임!!!!
+				//  
+	cout << std::pow(2, sizeof(short) * 8 - 1) - 1 << endl;
+											  // 0 제외
+
+	cout << std::numeric_limits<short>::max() << endl;
+	cout << std::numeric_limits<short>::min() << endl;
+	cout << std::numeric_limits<short>::lowest() << endl;  // 부동소수점에서 min과 다름
+
+	s = 32767;
+	s = s + 1; // 32768 을 기대
+//  s += 1, ++s, s++
+
+	cout << "32768? " << s << endl; // overflow
+
+	return 0;
+}
 ```
+
+```c++
+```c++
+```c++
+```c++
+```c++
