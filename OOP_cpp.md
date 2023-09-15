@@ -378,7 +378,7 @@ int main()
 - signed & int 생략 가능
 - 실수 표현의 '정밀도' 측면에서 float를 single-precision, double을 double precision이라고도 
 - 원래는 함수를 먼저 앞에서 선 했는데, 이제는 실행 전에 선언하는 트렌드로 가고 있음
-**- deep learning(python) -> double**
+**- deep learning(python) -> float(원래는 double)**
 **- sizeof(name) : 메모리 공간 차지 알려줌**
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03bf38ff-b5cf-4a09-8973-3234a5a84102">
 <br>
@@ -455,10 +455,11 @@ int main()
 ## Void Type 무치형
 - 메모리 값을 갖지 않음
 - 포인터 : 데이터 타입이 달라도, '주소'의 데이터 타입은 동일 
-- name = (void*)&float; name = (void*)&int;
+- name = (void*)&float; name = (void*)&integer;
 
 ## Floating Point Numbers 부동소수점 수
-
+<img width="500 " alt="image" src="https://github.com/UIJIh/2023/assets/116754983/be69a494-b715-4141-9f95-1ce23f75b49f">
+- 부호(sign) 1bit, 지수(exp) 8bit, 가수(mantissa)
 ```c++
 ```c++
 ```c++
