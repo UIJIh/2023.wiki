@@ -430,8 +430,35 @@ int main()
 }
 ```
 
+## Fixed-width Integers 고정 너비 정수
+- int 2/4 byte 경우에 따라 다름 -> 항상 같은 값을 갖도록
+
 ```c++
-```c++
+//#include <iostream> -> <cstint>포함
+#include <cstdint>
+
+int main()
+{
+	using namespace std;
+
+
+	// 마우스 가져가면 정보임
+	std::int16_t i(5);       // short
+	std::int8_t myint = 65;  // char
+	
+	std::int_fast8_t fi(5);  // 8bit 중 가장 빠른거 : char
+	std::int_least64_t fl(5); // 적어도 8byte 갖는 데이터 타입 : long long
+
+	return 0;
+}
+```
+## Void Type 무치형
+- 메모리 값을 갖지 않음
+- 포인터 : 데이터 타입이 달라도, '주소'의 데이터 타입은 동일 
+- name = (void*)&float; name = (void*)&int;
+
+## Floating Point Numbers 부동소수점 수
+
 ```c++
 ```c++
 ```c++
