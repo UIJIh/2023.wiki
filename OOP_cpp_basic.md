@@ -654,8 +654,31 @@ int main()
 ## Literal Constants<br>
 - [🖱️Constant?](http://www.tcpschool.com/cpp/cpp_datatype_constant)
 - Decimal 10진수 : 0 1 2 ... 10
-- Octal 8진수 : 0 ... 7 10 11 12 13
-- Hexa : 0 1 ... 9 A B C D E F 10
+- Octal 8진수 : 0 ... 7 10 11 12 13       -> 앞에 0을 붙이면
+- Hexa 16진수 : 0 1 ... 9 A B C D E F 10 - > 앞에 x붙임
+- binary 2진수
+- 2진수보다 16진수가 짧아서 자주 쓰임
+- magic number 사용 금지, 다 정의해서 알려주기 (예를 들어 10을 어떤 값에 곱하려하는데 바로 10을 쓰는 것보단, const int price_per_item = 10; 처럼 상수명 알려주기)
 
 ```c++
+int x = 012;
+cout << x << endl; // 8진수라 10진수에서는 10 (출력은 10진수)
+
+x = 0xF; // 15
+
+x = 0b1'010; // 2^0 + 2^1*1 + 2^2 + 2^3*1  => 10
+// 읽기 편하도록 따옴표 삽입 가능 
+// 컴파일러 인식x
+```
+
+## Symbolic Constants<br>
+- 선언과 동시에 반드시 초기화
+- 선언 이후 강제로 바꾸기 x -> 고정 값!
+- const 위치 : 자료형 앞 뒤 둘 다 가능 (double const~)
+- 보통 함수 파라미터에 const를 붙이는 경우가 많음 : void fun(const int num)
+```c++
+```
+```
+```
+```
 ```
