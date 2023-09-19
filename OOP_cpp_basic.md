@@ -568,9 +568,9 @@ int main()
 
 void isEqual(int a)  // return 값 필요없음
 {
-	bool result = (a % 2 ==0);
+	bool result = (a % 2 == 0);
 
-	if (result) // 0(false) 아니면 모두 true
+	if(result) // 0(false) 아니면 모두 true
 		std::cout << "짝수" << std::endl;
 	else
 		std::cout << "홀수" << std::endl;
@@ -589,6 +589,26 @@ int main()
 	isEqual(b);
 
 	return 0;
+}
+```
+```c++
+#include <iostream>
+
+bool solution(int num) {
+    return !(num % 2);    // 나누어 떨어지면 !0 = true, 다른 모든 값은 !false
+}
+
+int main() {
+    using namespace std;
+
+    int b;
+    cin >> b;
+
+    int result = solution(b);
+
+    cout << result;
+
+    return 0;
 }
 ```
 
@@ -690,10 +710,4 @@ cin >> number;
 
 const int special_number(number);  // number가 결정이 안돼서 실행을 해야 앎 : run time 
                                    // constexpr 사용x
-```
-
-
-```
-```
-```
 ```
