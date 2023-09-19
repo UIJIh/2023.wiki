@@ -82,13 +82,98 @@ int main()
 	return 0;
 }
 ```
+## Relational Operator 관계 연산자<br>
+**- 주의사항 : 부동소수점(float/double) 비교 **
 ```c++
+#include <iostream>
+#include <iomanip>  // 몇째 짜리까지 출력할 것인가 조절 가능
+
+int main()
+{
+	using namespace std;
+
+	double d1(100 - 99.99);  // 0.01
+	double d2(10 - 9.99);   // 0.01
+
+	cout << d1 << " " << d2 << endl; // 같아보임 0/01
+
+	cout << std::setprecision(16);
+	cout << d1 << " " << d2 << endl; // 다름
+
+	if (d1 == d2)
+		cout << "equal" << endl;
+	else
+		cout << "not equal" << endl;
+		cout << std::abs(d1 - d2) << endl;
+
+	return 0;
+
+}
+```
+
+**- 오차 한계 지정**
+
+```c++
+	const double epsilon = 1e-10;   
+
+	if (std::abs(d1 - d2) < epsilon)
+		cout << "Approx Equal" << endl;
+
+	else
+		cout << "nein" << endl;
+```
+## Logical Operator
+- 비교 연산자보다 논리 연산자가 우선순위 더 높다!<br>
+- && 우선순위가 || 보다 높으니 괄호사용 <br>
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d7db0b6c-470f-4302-be7d-a0a80879a60b"><br>
+```c++
+#include <iostream>
+
+int main()
+{
+	using namespace std;
+	int x = 2;
+	int y = 2;
+
+	if ((!x) == y)  // boolean 0이 아니면 다 true
+		cout << ((!x) == y) << endl;
+	else
+		cout << "not equal" << endl;
+
+       	// short circuit evaluation
+	if (x == 2 && y++ == 2)  // 왼쪽이 false면 오른쪽 계산안하고 넘어감
+		cout << "success" << endl; // 출력됐음
+
+	cout << y << endl;      // 3
+
+	// De Morgans's Law
+	!(x && y);  // 반대로 됨
+	!x && !y;
+
+        // XOR - 하나만 true 면 true
+        if (x != y)  // 단, x&y boolean 형 이어야 함!!! (아니면 casting)
+
+	return 0;
+
+}
 ```
 ```c++
-```
-```c++
-```
-```c++
+#include <iostream>
+
+int main()
+{
+	using namespace std;
+	int x = 2;
+	int y = 2;
+
+	if (!(x == y))  // 그냥 != 단순하게 표현하는  추천
+		cout << (!(x == y)) << endl;
+	else
+		cout << "equal" << endl;
+
+	return 0;
+
+}
 ```
 ```c++
 ```
