@@ -659,6 +659,7 @@ int main()
 - binary 2진수
 - 2진수보다 16진수가 짧아서 자주 쓰임
 - magic number 사용 금지, 다 정의해서 알려주기 (예를 들어 10을 어떤 값에 곱하려하는데 바로 10을 쓰는 것보단, const int price_per_item = 10; 처럼 상수명 알려주기)
+- 혹은 매크로사용(#define PRICE_PER_ITEM 30) -> 그러나 추천X (디버깅 이슈 등)
 
 ```c++
 int x = 012;
@@ -676,8 +677,22 @@ x = 0b1'010; // 2^0 + 2^1*1 + 2^2 + 2^3*1  => 10
 - 선언 이후 강제로 바꾸기 x -> 고정 값!
 - const 위치 : 자료형 앞 뒤 둘 다 가능 (double const~)
 - 보통 함수 파라미터에 const를 붙이는 경우가 많음 : void fun(const int num)
+- header file 만들어서 const 정리
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d4343484-bfa2-44ac-b215-a552f1d1abfc">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d9bbce2e-e99a-4589-81ff-6d1834463ee7">
+
 ```c++
+const int my_const(123);  // 컴파일할때 이미 고정
+constexpr int my_const(123); // 컴파일 타입
+
+int number;
+cin >> number;
+
+const int special_number(number);  // number가 결정이 안돼서 실행을 해야 앎 : run time 
+                                   // constexpr 사용x
 ```
+
+
 ```
 ```
 ```
