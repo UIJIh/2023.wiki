@@ -44,7 +44,7 @@ int main()
 
 ### 솔루션(sln) & 프로젝트(언어통일x)
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8f188779-0546-4db5-9d9e-a66990fd90f7">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/78f835b2-62c7-4da8-8183-449ddc6b2264">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/78f835b2-62c7-4da8-8183-449ddc6b2264">
 <br>
 
 ### object 객체 : 메모리에 저장된 의미있는 정보들<br>
