@@ -254,7 +254,7 @@ int subtract(int a, int b)
 
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/49e2aa58-ecf3-4e3a-a5ea-85de44779802">
 
-#### * [Linking Error?](https://oojjrs.tistory.com/14)
+#### * [🖱️Linking Error?](https://oojjrs.tistory.com/14)
 : 쉽게 말해 cpp 파일이 sources files 에 없을 때 (header/cpp/main을 다 나눠놓으니까)
 
 ### Name Space
@@ -458,8 +458,204 @@ int main()
 - name = (void*)&float; name = (void*)&integer;
 
 ## Floating Point Numbers 부동소수점 수
-<img width="500 " alt="image" src="https://github.com/UIJIh/2023/assets/116754983/be69a494-b715-4141-9f95-1ce23f75b49f">
+<img width="500 " alt="image" src="https://github.com/UIJIh/2023/assets/116754983/be69a494-b715-4141-9f95-1ce23f75b49f"><br>
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d2fba536-14c1-42d5-a9c4-3d0739621a39">
+
 - 부호(sign) 1bit, 지수(exp) 8bit, 가수(mantissa)
 ```c++
+#include <iostream>
+#include <iomanip>  // 몇째 짜리까지 출력할 것인가 조절 가능
+
+int main()
+{
+	using namespace std;
+
+	float f(123456789.0f);  // 10 significant digits
+
+	cout << 3.14 << endl;
+	cout << .314e1 << endl;   // * (10^n)
+	cout << 31.4e-1 << endl;  // * (0.1^n)
+
+	cout << std::setprecision(16);
+	cout << 1.0 / 3.0 << endl;
+
+
+	cout << std::setprecision(9);
+	cout << f << endl;     // 123456792 : (9) 2진수로 변환 -> 누적시 큰 오류, 정밀도 문제
+
+	return 0;
+}
+```
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/9e36ecd2-aa59-4e59-b988-7491ba83a3d1">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/87c5c469-c9ff-48b3-8699-41b1e7e4508e"><br>
+
+- setprecision 없이는 1.0으로 같은 값<br>
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/06736731-75f1-4b04-ac0d-4452917f9fc7">
+
+## Boolean & If
+
 ```c++
+#include <iostream>
+
+bool isEqual(int a, int b)
+{
+	bool result = (a == b);
+
+	return result;
+}
+
+int main()
+{
+	using namespace std;
+
+	bool b1 = true;     // copy initialization
+	bool b2 = (false);  // direct ~ 
+	bool b3{ true };   // uniform ~
+	b3 = false;
+
+	cout << b1 << endl;
+	cout << b2 << endl;
+	cout << b3 << endl;
+
+	cout << std::boolalpha;
+	cout << b3 << endl;
+
+	cout << std::noboolalpha;
+	cout << !true << endl;   // false
+	cout << !false << endl;   // false
+
+
+	// and,or operator
+	cout << std::boolalpha;
+	cout << (true && true) << endl;  
+	cout << (true && false) << endl;
+	cout << (false && false) << endl;
+
+	cout << std::boolalpha;
+	cout << (true || true) << endl;
+	cout << (true || false) << endl;
+	cout << (false || false) << endl;
+
+
+	if (false)
+		cout << "This is true" << endl;
+	else
+		cout << "Leider false" << endl;
+
+	if (4) // 0 아니면 모두 true!!
+		cout << "This is true" << endl;
+	else
+		cout << "Leider false" << endl;
+
+
+	// 부울 함수
+	cout << isEqual(3, 4) << endl;
+
+
+	bool b;
+	cin >> b;   // boolean 값 입력 할 때는 "숫자"로 입력!!!!!
+				// 0이 아니면 다 true라서 true를 입력해도 true라고 나오긴하는데 false를 쳐도 마찬가지로 true라고 나옴
+
+	cout << std::boolalpha;
+	cout << "Your Input : " << b << endl;
+
+	return 0;
+}
+```
+### 연습문제 -> 홀짝?
 ```c++
+#include <iostream>
+
+void isEqual(int a)  // return 값 필요없음
+{
+	bool result = (a % 2 ==0);
+
+	if (result) // 0(false) 아니면 모두 true
+		std::cout << "짝수" << std::endl;
+	else
+		std::cout << "홀수" << std::endl;
+}
+
+int main()
+{
+	using namespace std;
+
+	int b;
+	cout << "숫자 입력 : ";
+	cin >> b;
+
+	// 부울 함수
+	cout << "홀수인지 짝수인지?? : ";
+	isEqual(b);
+
+	return 0;
+}
+```
+
+#### 남의 코드
+```c++
+int main()
+{
+  int num;
+  cin >> num;
+
+  if (num == ((num / 2) * 2))   // 어차피 int형이라 소수점 이하 절삭
+    cout << "짝수입니다." << endl;
+  else
+    cout << "홀수입니다." << endl;
+
+  return 0;
+}
+```
+
+## Char Type
+```c++
+#include <iostream>
+#include <limits>
+
+int main()
+{
+	using namespace std;
+
+	// c-style casting
+	cout << (char)65 << endl;
+
+	// cpp style 
+	cout << char(65) << endl;
+
+	// 덜 direct
+	cout << static_cast<char>(65) << endl;
+
+	char c1;  // 2글자 이상 입력하면 하나빼고 다른건 버퍼에 저장 (1byte)
+			 // 숫자 입력하면 숫자 그 자체를 문자열로 인식함 (숫자->문자열 변환x)
+	cin >> c1;
+
+	// 쌍따옴표 등을 출력하고 싶으면 \? \a(audio) \"  
+	cout << "\"char\": " << c1 << "\t" << "int 변환\?: " << static_cast<int>(c1) << endl;  
+
+	/*
+	int c1;
+	cin >> c1; 
+	char(c1) 으로 하면 아스키코드 문자 출력
+	*/
+
+	cin >> c1; // 위에 input에서 2번째 낱말 자동으로 입력됐음 (버퍼)
+	cout << c1;
+
+	cout << (int)std::numeric_limits<char>::max() << endl;   // 아스키코드 다 출력 안돼서 int로 변환해서 출력하기
+										// 인자 받지 않음
+	return 0;
+}
+
+// endl 은 cout 버퍼에 있는 모든 것을 출력하고 줄바꿔라
+// \n 은 단순 줄바꿈 (escape)
+// std::flush 는 줄바꿈 없이 버퍼에 있는 것 모두 출력해라
+```
+## Literal Constants<br>
+- [🖱️Constant?](http://www.tcpschool.com/cpp/cpp_datatype_constant)
+- Decimal 10진수 : 0 1 2 ... 10
+- Octal 8진수 : 0 ... 7 10 11 12 13
+- Hexa : 0 1 ... 9 A B C D E F 10
+
+```c++
+```
