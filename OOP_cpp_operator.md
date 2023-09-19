@@ -352,7 +352,6 @@ int main()
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/3c580082-9d61-4413-86b4-b5d96e4b5732">
 
 ### 연습문제
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc2332dc-d902-405c-9df8-5feddeaecf62"><img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a6ec9946-8a72-435d-b3a6-5bd7c1c450ba"><br>
 
 - 내 답<br>
 
@@ -407,3 +406,6 @@ int main()
 	return 0;
 }
 ```
+
+- 남의 답<br>
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc2332dc-d902-405c-9df8-5feddeaecf62">
