@@ -73,9 +73,9 @@ int main()
 
 ### Extern(추천x)
 
-- **Extern**(다른 cpp 파일 함수 불러올 때) -> main 함수 바깥에서 "forward declaration"
+- **extern** **함수** 불러올 때-> main 함수 바깥에서 "forward declaration"
   -> (extern) void Nameof();
-- **extern** 파일 변수 불러올 때, **extern** 파일에서 변수 초기화 돼야함 (메모리 할당) + 본 파일에서 다시 define 불가
+- **extern** **변수** 불러올 때, **extern** 파일에서 변수 초기화 돼야함 (메모리 할당) + 다시 초기 불가!!!!!!!
 
 ```c++
 #include <iostream>
@@ -103,19 +103,93 @@ int main()
 	return 0;
 }
 ```
+### 전역 상수
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/76c2cd57-b56c-4264-86ca-fb288476a224">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/24a43737-feba-4584-9545-9f227a7e14fb">
+
+**⬆️ cpp 파일들에 호출할때마다 주소가 다름!!! -> 메모리낭비**<br>
+___**- 만약 헤더 파일에 extern 상수를 선언하고, 초기화까지 진행한다면, 이 헤더 파일이 여러 소스파일에서 포함될 때 링커는 해당 상수가 여러 번 정의되었다고 판단하게 되며, 다중 정의 오류가 발생**___ [🖱️참고](https://www.inflearn.com/questions/102747/42-20-%EC%BD%94%EB%94%A9%EC%97%90-%EB%AC%B8%EC%A0%9C%EA%B0%80-%EC%97%86%EC%96%B4-%EB%B3%B4%EC%9D%B4%EB%8A%94%EB%8D%B0-%EB%B9%8C%EB%93%9C%EA%B0%80-%EC%95%88%EB%90%A9%EB%8B%88%EB%8B%A4)
+
+**⬇️ cpp 파일에서 전역상수 선언 후 헤더파일에서는 선언만 함 -> 같은 메모리**
+
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/4485872c-140b-4dda-a1e9-f6a23fb288c2">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/e5f3f6a7-f3fe-42fa-91fe-7dc47bb35802">
+
+
+
+```c++
+#include <iostream>
+
+extern char x;  // 이미 extern 에서 초기화됐으면 다시 초기화 x
+			  // 아직 초기화 안했으면 여기서 초기화 -> 그럼 다른 파일에서 초기화 안돼!!!!!!!!!!!!!!!!
+extern void test();
+
+int main()
+{
+	x = 'm';  // extern에서 초기화 됐어도 변경 가능!!!
+
+	std::cout << ::x << "\n";
+	std::cout << x << " " << static_cast<void*>(&x) << "\n";  // 변경 된 것 확인할 수 있음
+	test();  // 여기서도 변경
+
+	return 0;
+}
+```
+
+```c++
+extern char x = 'e';
+```
+
+```c++
+#include <iostream>
+
+extern char x;
+
+void test()
+{
+	x = 't';
+	
+	std::cout << x << " " << static_cast<void*>(&x) << "\n";
+
+}
+```
 
 
 ```c++
+#include <iostream>
+
+extern void test();
+extern char h = 'h';
+
+int main()
+{
+
+	h = 'u';
+	std::cout << ::h << " " << static_cast<void*>(&h) << "\n";
+	test();
+
+	return 0;
+}
+```
+
 ```c++
+extern char h;
+```
+
+
 ```c++
-```c++
-```c++
-```c++
-```c++
-```c++
-```c++
-```c++
-```c++
+#include <iostream>
+
+extern char h; 
+
+void test()
+{
+	h = 'j';
+	std::cout << ::h << " " << static_cast<void*>(&h) << "\n";
+
+}
+```
+
 ```c++
 ```c++
 ```c++
