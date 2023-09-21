@@ -75,7 +75,7 @@ int main()
 
 - **extern** **함수** 불러올 때-> main 함수 바깥에서 "forward declaration"
   -> (extern) void Nameof();
-- **extern** **변수** 불러올 때, **extern** 파일에서 변수 초기화 돼야함 (메모리 할당) + 다시 초기 불가!!!!!!!
+- **extern** **변수** 불러올 때, **extern** 파일에서 변수 초기화 돼야함 (메모리 할당) + 다시 초기화 불가!!!!!!!
 
 ```c++
 #include <iostream>
@@ -189,21 +189,213 @@ void test()
 
 }
 ```
+## Using문 Ambiguity
+- 함수 이름이 같을 때 (overwriting) : 객체지향에서 많이 쓰임
+- 전역으로 쓰일 때 주의!! 아예 각각 {} 안에 넣어서 불러오던
 
 ```c++
+#include <iostream>
+
+namespace q {
+	int a;
+}
+
+namespace p {
+	int a;
+}
+
+int main()
+{
+	//using namespace std;
+	using std::cout;
+	using std::endl;
+
+	//cout << a::a << endl;
+	using namespace p;
+
+	{
+		using namespace q;
+		cout << q::a << endl;  // namespace p&q 전역이라 영향 미침
+	}
+
+		using namespace p;
+
+		return 0;
+}
+```
+## Auto Keword & Type Inference
+
+- **auto a = 3;** 알아서 형추론 -> 당연히 초기화를 해야지 앎
+
 ```c++
+#include <iostream>
+
+using namespace std;
+
+int add(int x, int y) 
+//      여기는 auto 쓸 수 없어 (template 나중에 배울 것)
+{
+	return x + y; 
+}
+
+auto new_add(int x, int y) -> int   // 여러개의 함수 만들때 줄맞춤 + 보기에 깔끔
+{
+	return x + y;
+}
+
+int main()
+{
+	auto result = add(3,4);  
+	auto new_result = new_add(6, 6);
+
+	cout << result << endl;
+	cout << new_result << endl;
+
+	return 0;
+}
+```
+
+## Implicit Type Conversion & Explicit- (casting) 형변환
+### 암시적 형변환
+
+- 두가지 방법
+
 ```c++
+#include <iostream>
+#include <typeinfo>  
+
+using namespace std;
+
+int main()
+{
+	cout << typeid(4.0f).name() << endl;  // literal이나 변수명
+
+	int a = 123.0;  // integer로 강제 변환
+	cout << typeid(a).name() << endl;
+
+	// numeric promotion 더 큰 곳으로
+	float b = 1.0f;
+	double c = a;  
+
+	cout << a << endl;
+	// setprecision() 써보면 최대한 비슷하게하고 다른 값으로 채움
+
+	// numeric conversion 작게 (반올림x, 버림함)
+	int d = 30000;
+	char e = d;
+
+	cout << static_cast<int>(e) << endl;  // 48 엉뚱한 숫자
+	
+	cout << 5u - 10; // 형변환 우선순위!!! int보다 작은건 int로 변환
+	//                 // int >> unsigned int >> long >> unsigned long >> 
+	//				 // long long >> unsigned long long >> float >> double >> long doulbe
+
+	return 0;
+}
+```
+### 명시적 형변환
+
 ```c++
+	// c++ int i = int(4.0);
+	// c   int i = (int)4.0;
+	int i = static_cast<int>(4.0);
+	// 만일 4.0을 친게 의도된 것이라면!
+
+	cout << i << endl;
+
+```
+
+## std::string 문자열
+- char는 1
+- string끼리 append 가능
+- a.length() == char 개수 + null
+
 ```c++
+#include <string>   // 사용자 정의 라이브러리
+
+using namespace std; // std::string
+```
+
+
+### cin / std::getline(std::cin, name);
+- cin은 엔터나 스페이스바를 치면 실행을 끝내고, 그 input들은 버퍼에 넣었다가 다음 cin때 처리함
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/678ef59e-8f0d-461b-92ea-a83b61d057e6">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8cee5af5-9cf8-4338-ad85-1d63963bc03d">
+<br>
+
+
+- 버퍼를 날리는 법?
+
+**- 방법1**
+
 ```c++
+	string name;
+	cin >> name;
+	//std::getline(std::cin, name);
+
+	std::cin.ignore(10000, '\n');   // 근데 magic number라 지양!!!
+	//             10000번 무시해라
+```
+
+
+**- 방법2**
+
 ```c++
+#include <limits>
+
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+```
+
+**- 방법3** : 위의 것 나만의 라이브러리로 만들어서 사용
+
+## Enumerated Types 열거형
+
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
 ```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
+```c++
+```
