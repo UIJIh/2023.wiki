@@ -263,8 +263,25 @@ int main()
 
 ### 연습문제 (구구단)
 
-
 ```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+
+	for (int num_1 = 1; !(num_1 > 9); num_1++)
+	{
+		cout << num_1 << "단 시작!" << endl;
+
+		for (int num_2 = 1; !(num_2 > 9); num_2++)
+		{
+			cout << num_1 << " x " << num_2 << " = " << num_1 * num_2 << endl;
+
+		}
+	}
+}
 ```
 
 ## break/continue
@@ -299,35 +316,6 @@ do
 ## std::cin
 - 의도치 않은 input에 대해 & 버퍼
 
-### std::cin.ignore(32767, '\n');
-### while(true) ... if(제대로 입력) return;
-### inf(std::cin.fail()) { std::cin.clear() / ignore / ... } else {ignore / return;}
-
-```c++
-```
-
-```c++
-```
-
-```c++
-```
-
-```c++
-```
-```c++
-```
-
-```c++
-```
-
-```c++
-```
-
-```c++
-```
-
-```c++
-```
-
-```c++
-```
+  ### std::cin.ignore(32767, '\n');
+  ### while(true) ... if(제대로 입력) return;
+  ### inf(std::cin.fail()) { std::cin.clear() / ignore / ... } else {ignore / return;}
