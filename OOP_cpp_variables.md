@@ -442,47 +442,111 @@ int main()
 ```
 
 ## Type aliases 가명 붙여주기
+
 ```c++
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+int main()
+{
+	// 자료형의 이름!! (문맥상/긴것 짧게)
+	typedef double distance_t;
+
+	double my_distance;
+	distance_t home2work; // => double
+
+	using distance_t = double;  // assignment랑 완전 다른 것임, 그건 메모리 할당
+	distance_t work2home;
+	
+	std::int8_t i(97);   // 고정너비정수
+	std::int16_t i(97);
+
+}
 ```
+## Struct 구조
+
 ```c++
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct Person
+{
+	double height;  // 멤버
+	float  weight;
+	int    age;
+	string name;
+};
+
+void printPerson(Person ps)
+{
+	cout << ps.height << " " << ps.weight << " " << ps.age << ps.name;
+	//     param. 을 붙여줘야함
+}
+
+struct Friends
+{
+	Person yoon, me, ok, ji;
+};
+
+int main()
+{
+	Person yoon{ 168.2, 84.5, 19, "윤뚱 19세"}; // 유니폼~ 방법
+
+	Person me = yoon;  // 구조체 대입 연산 오류날 수도
+
+	printPerson(yoon);
+
+	cout << sizeof(Person) << endl;  // padding!! (자료구조) -> 최적화하는게 관건!
+	// d-8, f-4, int-4, string-동적할당
+
+	/*
+	me.age = 20;
+	... (옛날방식)
+	*/
+}
 ```
+
+- 구조체 안에 함수 넣기
+
 ```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
-```
-```c++
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+struct Person
+{
+	double height;  // 멤버
+	float  weight;   // 초기화 가능, 그러나 사용자가 main 함수에서 변환가능
+	int    age;
+	string name;
+
+	void printPerson()  // 직접 접근 가능
+	{
+		cout << height << " " << weight << " " << age << " " << name << endl;
+
+	}
+};
+
+struct Friends
+{
+	Person yoon, me, ok, ji;
+};
+
+int main()
+{
+	Person yoon{ 168.2, 84.5, 19, "윤뚱 19세"}; // 유니폼~ 방법
+
+	Person me = yoon;  // 구조체 대입 연산 오류날 수도
+
+	yoon.printPerson(); 
+	me.printPerson();
+
+	cout << sizeof(Person) << endl;  // padding!! (자료구조) -> 최적화하는게 관건!
+}
+
 ```
