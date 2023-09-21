@@ -332,7 +332,7 @@ using namespace std; // std::string
 ```c++
 	string name;
 	cin >> name;
-	//std::getline(std::cin, name);
+	//std::getline(cin, name);
 
 	std::cin.ignore(10000, '\n');   // 근데 magic number라 지양!!!
 	//             10000번 무시해라
@@ -352,9 +352,96 @@ std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 ## Enumerated Types 열거형
 
 ```c++
+	cout << typeid(Color::COLOR_BLACK).name() << " " << sizeof(Color);
+	                     // enum Color                   // 기본 4 Byte
 ```
+
+
 ```c++
+#include <iostream>
+#include <typeinfo>
+
+using namespace std;
+// 말그대로 열거
+enum Color  // Enumerated Type - User Defiend Data Type
+{
+	COLOR_BLACK, // 전역처럼 쓰임 (다른 열거형에서 이름 같으면 안돼)
+	// 초기화 따로 해줄 수 있음 -> 그러나 각 각 다른 값으로
+	// 하나만 하면 순서대로~~
+	COLOR_RED = 4,
+	COLOR_BLUE,
+	COLOR_GREEN, // 혹시 옵션 추가될지도 모르니 
+
+};// 주의!!!!!!!!!!!!!
+
+enum Feeling
+{
+	HAPPY,  // 얘도 0이라서 컴퓨터가 Feeling Happy == Color COLOR_BLACK으로 인식
+	BLUE,
+};
+
+int main()
+{
+	Color paint = COLOR_BLACK; 
+	Color house(COLOR_BLUE);   
+
+	int col_id = COLOR_GREEN;  
+	// 여기엔 가능
+
+	Color fav_col = static_cast<Color>(6);    // 6은 green
+	             // 바로 int 대입은 안돼
+
+	cout << col_id;  // 6
+
+	int in_number;
+	cin >> in_number;
+
+	if (in_number == 0) col_id = COLOR_BLACK;  // 우회해서 입력값 대입
+	if (in_number == 4) col_id = COLOR_RED;
+	// ...
+
+	if (in_number == static_cast<Color>(0))
+		col_id = static_cast<Color>(0);
+	// ...
+
+}
 ```
+## Scoped Enum-(Enum Class) 영역 제한
+
+```c++
+#include <iostream>
+#include <typeinfo>
+
+using namespace std;
+
+enum class Color  
+{
+	COLOR_BLACK, 
+	COLOR_RED = 4,
+};
+
+enum class Feeling
+{
+	HAPPY, 
+	BLUE,
+};
+
+int main()
+{
+	// class가 아닐때는 같은 정수끼리 == 고 컴퓨터가 인식
+	Color black = Color::COLOR_BLACK;
+	Feeling feeling(Feeling::HAPPY);
+//	if (black == feeling) 다름
+
+	Color color_1 = Color::COLOR_BLACK;
+	Color color_2 = Color::COLOR_BLACK;
+
+	if (color_1 == color_2)    // namespace로 묶어주는 것과 비슷
+		cout << "SAME COLOR";	
+}
+```
+
+## Type aliases 가명 붙여주기
 ```c++
 ```
 ```c++
