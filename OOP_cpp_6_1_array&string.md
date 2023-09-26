@@ -93,14 +93,96 @@ int main()
 }
 ```
 
+## Aarray & For
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	int scores[] = { 84, 92, 76, 100, 56 };
+	
+	const int num_students = sizeof(scores) / sizeof(int);
+
+	int total_score = 0;
+	int max_score = 0;
+
+	for (int i = 0; i < num_students; ++i) // 증감식은 루프 반복 끝나고! 실행
+	{
+		total_score += scores[i];
+
+		max_score = (max_score < scores[i]) ? scores[i] : max_score;
+		//if (max_score < scores[i]) max_score = scores[i];
+		//else 없으면 그냥 넘어감
+			
+	}
+
+	double avg_score = static_cast<double>(total_score) / num_students;
+					  // 나누기 전에 total_score 을 캐스팅
+
+	return 0;
+
+}
+```
+
+## Array & Selection Sort 선택 정렬
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/b410737f-b66b-47cc-adaa-d7ad68979fe6">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a0400fd3-ab63-4a78-9394-3462c250bda7">
 
 
 ```c++
+#include <iostream>
+
+using namespace std;
+
+void printArray(const int array[], const int length)
+{
+	for (int index = 0; index < length; ++index)
+	{
+		cout << array[index] << " ";
+	}
+	cout << endl; 
+}
+
+int main()
+{
+	const int length = 5;
+
+	int array[length] = { 7, 5, 3, 1, 4};
+
+	printArray(array, length);
+
+	// std::swap
+	// 선택정렬
+
+	for (int i = 0; i < length - 1; ++i)
+	{
+		int smallestIndex = i;
+
+		for (int currentIndex = i + 1; currentIndex < length; ++currentIndex)
+		{
+			if (array[smallestIndex] > array[currentIndex]) // 기준보다 더 작은 값 발견하면
+			{
+				smallestIndex = currentIndex; // swap
+			}
+		}
+
+		{
+			int temp = array[smallestIndex]; // 기준보다 더 작은 값을 temp에
+			array[smallestIndex] = array[i]; // array swap
+			array[i] = temp; // 첫번째 자리 - 아까 찾은 더 작은값으로 변경
+		}
+		printArray(array, length);
+	}
+
+}
 ```
+## Multi-Dimensional Array 정적 다차원 배열
 
 
-```c++
-```
 
 ```c++
 ```
