@@ -1,4 +1,5 @@
 [📹Reference : 고려대학교 강필성 교수님](https://www.youtube.com/watch?v=s2KePv-OxZM&list=PLetSlH8YjIfVzHuSXtG4jAC2zbEAErXWm&index=8)
+(+ cs224n)
 
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/1a746a27-d9b1-4100-92c7-baf08d9c5c3f">
 
@@ -10,3 +11,6 @@
 - no activation fun
 - neural network이지만 "Linear Struture"
 
+<img width="1000" alt="https://github.com/UIJIh/2023/assets/116754983/10b78b59-ef19-479c-aa03-420b0d9d6ce4")
+<img width="1000" alt="https://github.com/UIJIh/2023/assets/116754983/03600d2a-29a2-4c4b-a483-d66fe95c6394")
+<img width="1000" alt="https://github.com/UIJIh/2023/assets/116754983/a2c5cc07-0231-4f86-8786-ef9bfae77f63")
