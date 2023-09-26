@@ -1,1 +1,1 @@
-Welcome to the 2023 wiki!
+2023 Studying
