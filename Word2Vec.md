@@ -11,6 +11,6 @@
 - no activation fun
 - neural network이지만 "Linear Struture"
 
-<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/10b78b59-ef19-479c-aa03-420b0d9d6ce4")
-<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03600d2a-29a2-4c4b-a483-d66fe95c6394")
-<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a2c5cc07-0231-4f86-8786-ef9bfae77f63")
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/10b78b59-ef19-479c-aa03-420b0d9d6ce4">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/03600d2a-29a2-4c4b-a483-d66fe95c6394">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a2c5cc07-0231-4f86-8786-ef9bfae77f63">
