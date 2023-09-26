@@ -129,8 +129,7 @@ int main()
 
 ## Array & Selection Sort 선택 정렬
 
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/b410737f-b66b-47cc-adaa-d7ad68979fe6">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a0400fd3-ab63-4a78-9394-3462c250bda7">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/b410737f-b66b-47cc-adaa-d7ad68979fe6"><img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a0400fd3-ab63-4a78-9394-3462c250bda7">
 
 
 ```c++
