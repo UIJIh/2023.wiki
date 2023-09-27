@@ -54,16 +54,21 @@ void doSomething(int students_scores[20])
 	         // 배열의 첫번째 주소값을 넘겨받은 "포인터" 변수임
 		     // 첫번째 주소값을 저장하는 "또다른 주소"
 
+	cout << (int)students_scores << endl; // 이건 첫번째 요소의 주소와 같은 뜻
+										  // == (int)&students_scores[0]
+
+
 	// 포인터 변수에 저장되어 있는 값, 즉 원래 배열 주소와 일치
-	cout << (int)&students_scores[0] << endl;
+	cout << (int)&students_scores[0] << endl;  // 원래 정적배열은,
+											   // == (int)& students_scores
 	cout << (int)&students_scores[1] << endl;
 	
 	cout << students_scores[0] << endl;
 	cout << students_scores[1] << endl;
 	cout << students_scores[2] << endl;
 	cout << "Size in doSomething : " << sizeof(students_scores) << endl;
-					    // 포인터 사이즈 == 8
-					    // 32bit 컴파일하면, 4
+											// 포인터 사이즈 == 8
+											// 32bit 컴파일하면, 4
 
 }
 
@@ -76,13 +81,13 @@ int main()
 	    // 따라서 & 주소 연산자 안붙여도 주소 얻을 수 있음
 
 	cout << (int)students_scores << endl;
-	cout << (int)&students_scores[0] << endl;
-	cout << (int)&students_scores[1] << endl;
+	cout << (int)&students_scores[0] << endl; // 주소
+	cout << (int)&students_scores[1] << endl; // 주소
 	cout << students_scores[0] << endl;
 	cout << students_scores[1] << endl;
 	cout << students_scores[2] << endl;
 	cout << "Size in array : " << sizeof(students_scores) << endl;
-				    // 80(4byte*20)
+										// 80(4byte*20)
 
 	doSomething(students_scores); // array
 		     // 배열의 '첫번째 주소값' 을 복사
