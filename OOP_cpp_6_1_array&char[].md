@@ -181,25 +181,99 @@ int main()
 ```
 ## Multi-Dimensional Array 정적 다차원 배열
 
-
-
 ```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	const int num_rows = 3;
+	const int num_columns = 5;
+
+	int array[num_rows][num_columns] =
+		    // 삭제가능   columns은 써줘야돼
+	{
+		{1, 2, 3, 4, 5}, // row 0
+		{1, 2, 3, },
+		{1, 2, 3, 4, }
+
+	};
+
+	for (int row = 0; row < num_rows; ++row)
+	{
+		for (int col = 0; col < num_columns; ++col)
+		{
+			//cout << array[row][col] << '\t';
+			cout << (int)&array[row][col] << '\t'; // 메모리주소 1차원!!!(4byte씩 차이)
+
+		}
+		cout << endl;
+	}
+
+	int array[5][4][3]; // 3차원
+
+
+	return 0;
+
+}
 ```
 
-```c++
-```
+## char Name[] 배열 문자열
+
+- 마지막 [] 은 NULL -> 널캐릭터는 출력x
+- 단어 중간 빈칸도 아스키코드 출력
 
 ```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	char myString[55];
+
+/*	cin >> myString;*/   // 빈칸 있으면 버퍼니까
+	cin.getline(myString, 255);
+	myString[4] = '\0'; // NULL -> 마지막이란 뜻이라서 이 전까지만 출력함
+	cout << myString << endl;
+
+
+	cin.getline(myString, 255);
+
+	int ix = 0;
+	while (true)
+	{
+		if (myString[ix] == '\0') break;  // 널캐릭터는 출력x
+
+		cout << myString[ix] << " " << (int)myString[ix] << endl;
+		++ix;  // 안해주면 무한루프
+	}
+	return 0;
+}	
 ```
 
-```c++
-```
+### strcpy_s(카피할곳, 사이즈, 원본)
+
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/b5ead486-6eb9-4c72-a3b6-4774b42f66cf">
+
+
+### strcat : 뒤에 한번 더 붙여줌
 
 ```c++
+strcat(dest, source); // 뒤에 붙여줌
+cout << "source : " << source << endl;
+cout << "dest : " << dest << endl;  // copy this!copy this!
 ```
+### strcmp : 같으면 0, 같지 않으면 1 or -1
+
+- str1(dest) < str2(source) 인 경우에는 음수 반환
+
+- str1 > str2 인 경우에는 양수 반환
+
+- str1 == str2 인 경우에는 0을 반환 합니다.
+
 
 ```c++
-```
-
-```c++
+cout << strcmp(dest, source) << endl;
 ```
