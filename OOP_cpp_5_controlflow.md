@@ -318,4 +318,4 @@ do
 
   ### std::cin.ignore(32767, '\n');
   ### while(true) ... if(제대로 입력) return;
-  ### inf(std::cin.fail()) { std::cin.clear() / ignore / ... } else {ignore / return;}
+  ### if(std::cin.fail()) { std::cin.clear() / ignore / ... } else {ignore / return;}
