@@ -176,7 +176,7 @@ int main()
 ## C 스타일의 문자열 Symbolic 상수
 **- 문자열은 주소가 아니라, null 만날때까지 어레이 모두 출력함**
 - 위험성이 있음
-- 캐스팅해야 주소 출력 : uintptr_t
+- casting 해야 주소 출력 : uintptr_t
 
 <img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/76fe0d01-03c1-423c-814e-93432e5905b3">
 
@@ -484,10 +484,291 @@ int main()
 ```
 
 ```c++
-```
-```c++
+#include<iostream>
+#include <limits>
+#include <algorithm> // max
+
+using namespace std;
+
+int main()
+{
+	int fibonacci[] = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89};
+
+	int max_number = std::numeric_limits<int>::lowest(); // -2147483648
+
+	for (const auto& n : fibonacci)
+		max_number = std::max(max_number, n); // 둘 중 뭐가 max인지
+	cout << max_number << endl;
+
+	return 0;
+}
 ```
 
+### std::vector
+- array를 동적할당(new)하면, for-each 사용불가해서 vector 사용
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cc6eacbe-012f-4971-907f-6828b3b83b0a">
+
+
+## void Pointer (generic pointer)
+- 모든 데이터 타입을 generic 포괄적으로
+- pointer 연산 안됨 : 대체 어떤 자료형인지 알수가 없으니
+- ** dereferencing도 안됨!!!** : casting 해야함!!!
+- ***static_cast<float*>(ptr)**
+- 다행히 최근에는 이렇게까지 안해도 됨 (문법 있음)
+
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a58ff056-1936-4fa5-90a2-33700985270d">
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a15c55a8-ac3d-4781-8fef-fe1240b1ad27">
+
+
+## 이중 포인터와 동적 다차원 배열
+- 삼중/사중 포인터도 가능 
+- **2차원 행렬** 구현에서 쓰임
+- **ptrptr == *(*ptrptr) == *ptr == value
+
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/890cc714-9fbb-46a7-80f9-b4e02b05b6c1">
+
+### 2차원 배열
+
 ```c++
+#include<iostream>
+
+using namespace std;
+
+int main()
+{
+	const int row = 3;
+	const int col = 5;
+
+	const int s2da[][5] =
+	{
+		{1, 2, 3, 4, 5},
+		{6 ,7, 8, 9, 10},
+		{11, 12, 13, 14, 15}
+	};
+
+	int* r1 = new int[col] {1, 2, 3, 4, 5};
+	int* r2 = new int[col] {6, 7, 8, 9, 10};
+	int* r3 = new int[col] {11, 12, 13, 14, 15};
+
+	int** matrix = new int* [row] {r1, r2, r3}; // r1,2,3 값들에 접근
+
+	for (int r = 0; r < row; ++r)
+	{
+		for (int c = 0; c < col; ++c)
+			cout << matrix[r][c] << "\t";
+		cout << endl;
+	}
+	
+	delete[] r1;
+	delete[] r2;
+	delete[] r3;
+	delete[] rows;
+
+	return 0;
+}
 ```
 
+
+#### delete, for 문으로 처리
+
+```c++
+#include<iostream>
+
+using namespace std;
+
+int main()
+{
+	const int s2da[][5] =
+	{
+		{1, 2, 3, 4, 5},
+		{6 ,7, 8, 9, 10},
+		{11, 12, 13, 14, 15}
+	};
+
+	const int row = 3;
+	const int col = 5;
+
+	int** matrix = new int* [row];  // length는 3인 pointer array를 생성
+					// 얘 delete 하기
+
+	for (int r = 0; r < row; ++r)  // 3번 iterable
+		matrix[r] = new int[col];  // 2차원 만들기 : 3개의 row가 있는데, 각 row는 5개의 length, col을 가짐
+					// 얘 먼저 delete 하고, 위
+
+	for (int r = 0; r < row; ++r)      // 3번 row만큼
+	{
+		for (int c = 0; c < col; ++c)  // 5번 col만큼
+			matrix[r][c] = s2da[r][c]; // 각 row에서 칼럼채워주는데, 이를 원래 정의한 matrix에서 정보 가지고옴
+	}
+
+
+	// print all matrix
+	for (int r = 0; r < row; ++r)
+	{
+		for (int c = 0; c < col; ++c)
+			cout << matrix[r][c] << "\t";
+		cout << endl;
+	}
+	
+	// delete through for
+	for (int r = 0; r < row; ++r)
+		delete[] matrix[r];
+			    // 변수명
+
+	delete matrix;
+
+	//delete[] r1;
+	//delete[] r2;
+	//delete[] r3;
+	//delete[] matrix;
+
+	return 0;
+}
+```
+
+
+
+### 이중포인터를 사용하지 않고, 1차원 배열로 2차원 배열 표현하기
+- matrix[c + col * r] : 첫번째 row, row 인덱스0 -> matrix 인덱스 0~c 값 채우기
+- matrix[c + col * r] : 두번째 row, row 인덱스1 -> matrix 인덱스 앞에 5번 반복한 것(col*1) + 0~c 
+...                       
+
+
+```c++
+#include<iostream>
+
+using namespace std;
+
+int main()
+{
+	const int s2da[][5] =
+	{
+		{1, 2, 3, 4, 5},
+		{6 ,7, 8, 9, 10},
+		{11, 12, 13, 14, 15}
+	};
+
+	const int row = 3;
+	const int col = 5;
+
+	int* matrix = new int[row * col]; // 1차원이 2차원인 것처럼
+	for (int r = 0; r < row; ++r)
+	{
+		for (int c = 0; c < col; ++c)
+			matrix[c + col * r] = s2da[r][c];
+	}
+
+	for (int r = 0; r < row; ++r)
+	{
+		for (int c = 0; c < col; ++c)
+			cout << matrix[c + col * r] << "\t";
+		cout << endl;
+	}
+
+	delete matrix;
+```
+
+## std::array : 정적 array 대체
+
+- #include <array>
+- **정적 메모리** 할당 -> **배열의 크기** 반드시 명시
+- 변수 불가, 상수나 literal
+- **수정 가능!!**
+- 요소 접근시, **at()** 함수 : **my_arr.at(0)**  ->  index 넘어가면 예외처리, 그래서 속도는 조금 느림!
+
+```cpp
+std::array <int, 5> my_arr = {1, 2, 3, 4, 5};
+int array [5] = {1, 2, 3, 4, 5};
+
+array = {2, 3, 4, 5, 6};  // 수정 불가능
+my_arr = {2, 3, 4, 5, 6}; // 수정 가능
+```
+
+### 함수파라미터로 std::array를 보낼 때 원래 성질이 그대로 복사
+- 배열이 크면 복사하는 **시간이 오래걸릴수도**
+
+```cpp
+#include<iostream>
+#include <array>
+
+using namespace std;
+
+// void printLength(array<int, 5> my_arr)  // 시간 오래걸릴수도!! 
+void printLength(const array<int, 5>& my_arr)  
+{
+	cout << my_arr.size() << endl; // 원소의 개수
+}
+
+int main()
+{
+	array<int, 5> my_arr = { 1, 2, 3, 4, 5 };
+
+	printLength(my_arr);
+
+	return 0;
+}
+```
+
+### 오름차순/내림차순
+- #include <algorithm>
+- std::sort(my_arr.시작, my_arr.끝)
+
+```cpp
+#include<iostream>
+#include <array>
+#include <algorithm>
+
+int main()
+{
+	array<int, 5> my_arr = { 4, 2, 1, 8, 5 };
+
+	std::sort(my_arr.begin(), my_arr.end());   // 오름차순
+	std::sort(my_arr.rbegin(), my_arr.rend()); // 내림차순
+
+     // 정렬을 시작할 인덱스의 iterator
+     // auto start = my_arr.begin() + 1; // 인덱스 1부터 시작 (0부터 시작하는 인덱스 체계)
+   
+
+	// 하나씩 print
+	for (auto& element : my_arr)
+		cout << element << " ";
+	cout << endl;
+
+```
+
+
+## std::vector : 동적 array 대체
+- size 명시 안해도 됨 <-> std::array
+- size 증감 가능
+- .at() 함수 & .size() 동일
+- 동적할당이지만 **delete 안해도 됨**
+```cpp
+#include<iostream>
+#include <vector>
+
+using namespace std;
+
+int main()
+{
+	int* my_arr = new int[5];
+
+//  std::array<int, 5> array 사이즈 명시해야했음
+	std::vector<int> array; // size 명시안해도 됨
+
+	std::vector<int> array2{ 1, 2, 3, 4, }; // 마지막 쉼표는 무시, 4개 요소임
+
+	for (auto& itr : array2)
+		cout << itr << " ";
+	cout << array2.at(0) << endl; // 이건 std::array와 동일
+	cout << array2.size() << endl; // 원소 개수, 이것도 동일
+	
+	// resize 증감
+	array2.resize(10);
+
+	// int *my_arr = new int[5]; 동적 배열
+	delete[] my_arr;
+	// 위와 달리 delete 할 필요 없음 
+	
+	return 0;
+}
+```
