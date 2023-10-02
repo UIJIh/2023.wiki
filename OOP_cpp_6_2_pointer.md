@@ -259,26 +259,235 @@ int main()
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d40f73d7-0496-4cd0-83e5-3cf9033d1c8e">
 <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/60babf60-e08b-47b7-a234-9149ca6d81d9">
 
+## 동적 할당 배열
+
+### 배열은 원래 정적 할당 
+- int array[length], 여기서 length는 **정적할당, compile time** 으로 꽉 잡아줘야 
+- resize 안
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	const int length = 5;
+
+	int array[length];
+
+	return 0;
+}
+```
+
+### 동적 할당 배열(cin, pointer)
+- new int[length] 크기 무조건 넣어야함!
+- resize 간접적으로 가능 (원래 배열은 정적이라 안됨)
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	int length;
+
+	cin >> length;
+
+	int* array = new int[length](); // assingment 안해주면 0 자동부여
+
+	for (int i = 0; i < length; ++i)
+	{
+		//array[i] = i;
+		cout << array[i] << endl;
+
+	}
+
+	delete [] array;
+
+	return 0; // delete 안써도 됨
+}
+```
+
+
+## Pointer & Const
+- const int *ptr : pointer가 가리키고 있는 주소의 "값"을 변경 x
+- 즉, 주소값은 변경할 수 있는 것
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	int value1 = 5;
+	const int *ptr1 = &value1;
+
+	int value2 = 6;
+	ptr1 = &value2;
+// *ptr 은 변경 안됨
+
+	int value3 = 5;
+	int *const ptr2 = &value3; // pointer 자체가 상수니까, const 초기화 해줘야함
+	*ptr2 = 6;
+//  ptr은 상수니까 변경 안됨
+
+	const int *const ptr3 = &value; // 값도 바꾸지말고, 주소값도 바꾸지 말것 (함수 param으로 쓰임)
+
+	return 0;
+}
+```
+
+## Reference Variable 참조 변수
+- dereferecing 할때 일일이 * 붙이기 귀찮음
+- &reference는 그냥 **복제된 변수의 별명** 같은 것
+- 따라서 literal은 안되고 **변수**로만 초기화, **초기화**는 반드시!!
+- const 변수 넣을거면 reference도 const로 초기화 
+- nullptr은 주소가 텅빈 값
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/9a6e96f4-c3b8-49c0-9b95-e10adc8fb469">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/cf2b5749-10d0-4a9f-a688-47f7e608bdde">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/33bab0f6-a372-4377-81ff-77cc43d1d617">    
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+	int value = 5;
+	
+	int* ptr = nullptr; // 주소값 0으로 할당
+	ptr = &value;
+
+	int &ref = value; 
+
+	cout << ref << endl;
+
+	ref = 10; // == *ptr = 10 
+                  // 다른 변수로 교체도 가능
+
+	cout << value << " " << ref << endl; // 둘 다 바뀜
+
+	return 0;
+}
+```
+
+### pointer & variable & reference
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/399306f3-bc8f-40f5-925a-154461e16a85">
+
+```c++
+void doSomething(int& n) // 주소자체도 복사가 되어서 pointer 보다 효율이 좋음
+              // const int &n 이면 안에서 값 변경 안됨
+{
+	n = 10; // 값 변경 가능
+	cout << "in doSomething : " << n << ", add : " << &n << endl;
+}
+```
+
+### Array & Reference
+- **배열의 길이 명시** : int (&arr)[#length]
+<img width="1000" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/560109de-06b5-4c0b-829e-69277294ede6">
+
+### Structure & Reference
+- 효율과 속도
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a3522531-654c-4f77-949a-b83dbcef8bf7">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c7fc5a15-134b-45a2-b7f4-dc558fd11352">
+
+
+## Const & Reference
+- const int 변수를 reference로 받을 수는 없음
+- 대신 reference만 const이거나 둘 다 const로 초기화
+- const를 쓰면 **변수말고 연산이나 숫자로 초기화 **가능
+- 함수 인자에서도, nameFunction(3) 이런식으로 숫자로 바로 넣기 가능
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/fb740dba-576c-46c5-a7ed-80e17ee356ed">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8af7472d-64d8-4936-a46f-dddb35094888">
+
+```c++
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    const int x = 5;
+	const int &ref_x = 3 + 7;		
+
+	cout << ref_x << endl;
+	cout << &ref_x << endl;
+
+	return 0;
+
+}
+```
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a1d7a54c-b6e4-456a-b306-64ee80a106aa">
+
+
+## Member Selection Operators 멤버 선택 연산자
+- Structure나 class에서
+
+```c++
+#include <iostream>
+
+struct Person
+{
+	int age;
+	double weight;
+};
+
+int main()
+{
+	Person person;
+	person.age = 5;
+
+	Person &ref = person;
+	ref.age = 15;
+
+	Person *ptr = &person;
+	ptr->age = 30;
+	(*ptr).age = 30;  // 잘 안쓰임
+
+	Person& ref2 = *ptr;
+	ref2.age = 45;
+
+	std::cout << &person << std::endl;
+	std::cout << &ref2 << std::endl;  // 같음
+}
+```
+
+
+## For-each 반복문 [(reference)](https://ansohxxn.github.io/cpp/chapter6-16/)
+
+### for (auto i : 배열이름)
+- auto : 반복자 i(지역변수)의 데이터 타입, **배열**의 타입에 따라 자료형이 결정
+- auto i에 배열의 원소들이 순서대로 대입되어 들어옴
+
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/aaa9a6a3-badc-4f2b-904e-5712e9444ff6">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/4caf1150-7dc8-440f-b07c-df55fd4c0249">
+
+```c++
+int main()
+{
+	int fibonacci[] = { 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 };
+
+	for (const auto & number : fibonacci)  // const 참조 반복 : 변경x
+		cout << number << endl;
+	cout << endl;
+
+	return 0;
+}
+```
 
 ```c++
 ```
 ```c++
 ```
 
-
-```c++
-```
 ```c++
 ```
 
-
-```c++
-```
-```c++
-```
-
-
-```c++
-```
-```c++
-```
