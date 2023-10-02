@@ -83,13 +83,89 @@ int main()
 }
 ```
 
-```cpp
-```
+#### - default parameter 사용
 
 ```cpp
+#include <iostream>
+#include <array>
+
+using namespace std;
+
+bool isEven(const int& number)
+{
+    if (number % 2 == 0) return true;
+    else return false;
+}
+
+bool isOdd(const int& number)
+{
+    if (number % 2 != 1) return true;
+    else return false;
+}
+
+void printNumbers(const array<int, 10>& my_array, 
+                                                  bool (*check_fcn)(const int&) = isEven) // isEven 함수가 default
+{
+    for (auto element : my_array)
+    {
+        if (check_fcn(element) == true) cout << element;
+    }
+    cout << endl;
+}
+
+int main()
+{
+    std::array<int, 10> my_array{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+    printNumbers(my_array); // default 해서
+    printNumbers(my_array, isOdd);
+
+}
 ```
 
+### 함수 포인터 타입 줄여 쓰기
+
+#### 1) typedef
+
 ```cpp
+#include <iostream>
+#include <array>
+
+using namespace std;
+
+bool isEven(const int& number)
+{
+    if (number % 2 == 0) return true;
+    else return false;
+}
+
+bool isOdd(const int& number)
+{
+    if (number % 2 != 1) return true;
+    else return false;
+}
+
+typedef bool (*check_fcn_t)(const int&);
+
+void printNumbers(const array<int, 10>& my_array, check_fcn_t check_fcn = isEven) // 길어서 typedef로 
+...
+```
+
+#### 2) using
+
+```cpp
+using check_fcn_t = bool(*)(const int &);
+
+void printNumbers(const array<int, 10>& my_array, check_fcn_t check_fcn = isEven)
+```
+
+#### 3) std::function
+
+- #include <functional>
+
+```cpp
+std::function<bool>(const int &) funcptr = isEven;
+// bool 타입을 리턴/ const int & 타입의 매개변수를 필요로 하는 함수의 주소를 담을 수 있는 변수 
 ```
 
 ```cpp
