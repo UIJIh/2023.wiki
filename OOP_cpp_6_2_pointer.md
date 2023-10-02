@@ -204,7 +204,7 @@ int main()
 }
 ```
 ## Dynamic Memory Allocation & new/delete
-### 1. 정적 메모리 할당 Static
+### 1. 정적 메모리 할당 Static & Compile Time
 - **전역변수/스태틱변수**처럼 한번 만들면 프로그램 끝날때까지 계속 메모리 유지
 
 **- STACK** : 용량 작음
@@ -212,7 +212,7 @@ int main()
 ### 2. 자동 메모리 할당 Auto
 - **함수 매개 변수/지역 변수**를 선언하거나 정적배열을 선언했을때, 블럭 밖으로 나가면 다시 메모리가 os로 할당
 
-### 3. 동적 메모리 할당 Dynamic
+### 3. 동적 메모리 할당 Dynamic & Run Time
 - pointer
 
 **- HEAP** : 메모리 크게 받을 수 있음
