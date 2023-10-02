@@ -233,8 +233,7 @@ int *ptr = new (std::nothrow) int{ 7 };
 delete ptr;
 ptr = nullptr;
 ```
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/ebf8ca4f-3903-4dc5-9ac2-70665b614d2d">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/fdb7fdf4-73aa-448c-bec8-d1c9b0f1d9c7">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/ebf8ca4f-3903-4dc5-9ac2-70665b614d2d"> <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/fdb7fdf4-73aa-448c-bec8-d1c9b0f1d9c7">
 
 
 ```c++
@@ -256,8 +255,7 @@ int main()
 ```
 
 #### Memory Leak (delete)
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d40f73d7-0496-4cd0-83e5-3cf9033d1c8e">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/60babf60-e08b-47b7-a234-9149ca6d81d9">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/d40f73d7-0496-4cd0-83e5-3cf9033d1c8e"> <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/60babf60-e08b-47b7-a234-9149ca6d81d9">
 
 ## 동적 할당 배열
 
@@ -395,8 +393,7 @@ void doSomething(int& n) // 주소자체도 복사가 되어서 pointer 보다 �
 ### Structure & Reference
 - 효율과 속도
 
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a3522531-654c-4f77-949a-b83dbcef8bf7">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c7fc5a15-134b-45a2-b7f4-dc558fd11352">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/a3522531-654c-4f77-949a-b83dbcef8bf7"> <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/c7fc5a15-134b-45a2-b7f4-dc558fd11352">
 
 
 ## Const & Reference
@@ -405,8 +402,7 @@ void doSomething(int& n) // 주소자체도 복사가 되어서 pointer 보다 �
 - const를 쓰면 **변수말고 연산이나 숫자로 초기화 **가능
 - 함수 인자에서도, nameFunction(3) 이런식으로 숫자로 바로 넣기 가능
 
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/fb740dba-576c-46c5-a7ed-80e17ee356ed">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8af7472d-64d8-4936-a46f-dddb35094888">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/fb740dba-576c-46c5-a7ed-80e17ee356ed"> <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/8af7472d-64d8-4936-a46f-dddb35094888">
 
 ```c++
 #include <iostream>
@@ -467,8 +463,7 @@ int main()
 - auto : 반복자 i(지역변수)의 데이터 타입, **배열**의 타입에 따라 자료형이 결정
 - auto i에 배열의 원소들이 순서대로 대입되어 들어옴
 
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/aaa9a6a3-badc-4f2b-904e-5712e9444ff6">
-<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/4caf1150-7dc8-440f-b07c-df55fd4c0249">
+<img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/aaa9a6a3-badc-4f2b-904e-5712e9444ff6"> <img width="500" alt="image" src="https://github.com/UIJIh/2023/assets/116754983/4caf1150-7dc8-440f-b07c-df55fd4c0249">
 
 ```c++
 int main()
