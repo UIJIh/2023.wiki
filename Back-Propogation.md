@@ -36,4 +36,4 @@
 
 : softmax,cross ~ acti 까지 동일 시그마로 치환하든 다시 씀 (uTf'(z))	
 
-         -** 최적화 SGD & CROSS ENTROPY(마이너스로그)** : 파라미터는 W 가중치행렬, gradient는 crossentropy
+         - 최적화 SGD & CROSS ENTROPY(마이너스로그) : 파라미터는 W 가중치행렬, gradient는 crossentropy
