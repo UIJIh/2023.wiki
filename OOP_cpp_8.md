@@ -121,7 +121,7 @@ private:
 	int m_denominator; 
 
 public:
-	Fraction(const int & num_in, const int & den_in = 5)  // 생성자, default 가능
+	Fraction(const int & num_in, const int & den_in = 5)  // 생성자, default 가능 -> 둘다면 기본생성자로 ()빼고 main에서 호출
 	{
 		m_numerator = num_in;  
 		m_denominator = den_in;
@@ -137,6 +137,44 @@ int main()
 {
 	Fraction frac; // 에러!!! 파라미터 넣어줘야
 	
+	return 0;
+}
+```
+
+### 기본 생성자
+```cpp
+#include <iostream>
+
+using namespace std;
+
+class Fraction
+{
+private:
+	int m_numerator;
+	int m_denominator;
+
+public:
+
+	//Fraction()   // 기본 생성자 (알아서 생성됨)
+	//{}
+
+	//Fraction(const int& num_in, const int& den_in = 5)  
+	//{
+	//	m_numerator = num_in;
+	//	m_denominator = den_in;
+	//	cout << "Fraction() constructors, frac" << endl;
+	//}
+
+	void print()
+	{
+		cout << m_numerator << " / " << m_denominator << endl;
+	}
+};
+int main()
+{
+	Fraction frac; // 기본 생성자 호출  
+	frac.print();
+
 	return 0;
 }
 ```
