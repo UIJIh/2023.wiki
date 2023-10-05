@@ -33,8 +33,8 @@
 - 각 단어에 대해 밀집벡터를 만듦. 유사한 맥락에서 등장하는 단어들의 벡터(주변단어)와 유사하게 선택될것
 - 그니까, 단어의 유사도 반영해서 단어의 의미를 벡터화
 
-##<FRAMEWORK>
-###1. word2vec
+## <FRAMEWORK>
+### 1. word2vec
 
 - "추론" -> 반복해서 출현패턴 학습
 - 중심단어와 주변단어
@@ -51,7 +51,8 @@
 
 
 (activation function x)
-###(1) Continuous Bag of Words
+
+### (1) Continuous Bag of Words
 
 - 주변 -> 중심
 - window size가 n일때, 주변단어 수는 중심단어 기준 2n개
@@ -70,7 +71,7 @@
 
 
 
-###(2) Skip-gram
+### (2) Skip-gram
 
 - 중심(v-dim) -> 주변(2n*v)
 - objective function - maximize log probability
@@ -89,7 +90,7 @@
 - GRADIENT ASCENT : max_log -> 미분해서 gradient -> (이미 관찰된 context vector - current word에 대한 expexted context word 값)
                               : W(t+1) = W(t) + a(gradient) -> 즉, 가중치행렬, 다시말해 최적 "임베딩벡터" 찾는 것
 
-###(3) SGD "확률적 경사 하강법"
+### (3) SGD "확률적 경사 하강법"
 
 - 모든 window, 즉 corpus 전체 고려하기때문에 gradient 계산 너무 오래 걸림
 - 랜덤으로 한개의 sample data(배치크기1)를 뽑아 gradient 계산 -> "빠름"
