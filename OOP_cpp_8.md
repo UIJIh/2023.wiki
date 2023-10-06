@@ -178,3 +178,106 @@ int main()
 	return 0;
 }
 ```
+
+***
+
+## 위임 생성자
+
+```cpp
+class Student
+{
+private:
+    int m_id;
+    string m_name;
+
+public:
+    Student(const string& name_in)
+        : Student(0, name_in)   // 위임 생성자 
+    {}
+
+    Student(const int & id_in, const string& name_in)
+        : m_id(id_in), m_name(name_in)
+    {}
+};
+```
+
+### 초기화 함수 만들어주기
+```cpp
+class Student
+{
+private:
+    int m_id;
+    string m_name;
+
+public:
+    Student(const string& name_in)  
+        // : Student(0, name_in)
+    {
+        init(0, name_in);  
+    }
+
+    Student(const int & id_in, const string& name_in)
+        // : m_id(id_in), m_name(name_in)
+    {
+        init(id_in, name_in);
+    }
+
+    void init((const int & id_in, const string& name_in))
+    {
+        m_id = id_in;
+        m_name = name_in;
+    }
+};
+```
+***
+
+## Destructor
+
+### 동적할당
+- 직접 해제하는 것에 확신없으면 , **vector** 쓰기 (알아서 해제되고 더 빠름!!)
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+class IntArray
+{
+private:
+	int *m_arr = nullptr;
+	int m_length = 0;
+	
+public:
+	IntArray(const int& length_in)
+	{
+		m_length = length_in;
+		m_arr = new int[m_length];  // new 동적할당은 delete
+
+		cout << "constructor" << endl;
+	}
+
+    ~IntArray()
+    {
+        if(m_arr != nullptr) 
+                delete [] m_arr;  // 해제 (nullptr 지울때 문제생길수도)
+    }
+
+	int getLength() {return m_length;}
+	
+};
+
+int main()
+{
+	while (true) 
+	{
+		IntArray my_int_arr(10000);
+	}
+
+	return 0;
+}
+```
+***
+
+## this 포인터 & Chaining Member Functions 연쇄 호출
+
+
