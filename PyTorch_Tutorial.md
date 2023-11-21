@@ -126,7 +126,7 @@ DataLoader(dataset, batch_size=1, shuffle=False, sampler=None,
 이러한 형태는 주로 컨볼루션 신경망(Convolutional Neural Network, CNN)과 같은 이미지 처리에 사용되는 데이터 형식입니다.
 ```
 
-# torch.nn.Module : pytorch에서 각각 레이어/모델을 구성할 때, nn.Module을 상속
+# torch.nn.Module : pytorch에서 각각 레이어/모델을 구성할 때, nn.Module을 [상속](https://scored-a-belter.tistory.com/7)
 
 ppt + pdf
 https://daebaq27.tistory.com/60
